@@ -1,0 +1,31 @@
+services:
+  fastapi_bff:
+    build:
+      context: .
+      dockerfile: fastapi_bff/Dockerfile
+    ports:
+      - "9000:8000"
+    depends_on:
+      - djangoapi
+      - chaliceapi
+    networks: [trace_net]
+
+  djangoapi:
+    build:
+      context: .
+      dockerfile: django_api/Dockerfile
+    ports:
+      - "9001:8000"
+    networks: [trace_net]
+
+  chaliceapi:
+    build:
+      context: .
+      dockerfile: chalice_api/Dockerfile
+    ports:
+      - "9002:8000"
+    networks: [trace_net]
+
+networks:
+  trace_net:
+    driver: bridge
